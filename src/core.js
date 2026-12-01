@@ -14,7 +14,7 @@ export const CATEGORIES = ['Ngoại ngữ', 'Chuyên môn BA', 'Không học'];
 export const BUSY_TOPIC = 'Bận đi làm, không học, có ôn tập ngắn';
 export const UNCATEGORIZED = 'Chưa phân loại';
 // L6 (Oriana duyệt Phần A câu m, 26/11/2026): chủ đề đánh dấu NGÀY NGHỈ = ngày không học (Hướng dẫn mục 6–7).
-// Danh sách duy nhất cho cả app (core, quotes, rest, streak). Giờ của ca ghi trong ngày nghỉ vẫn cộng vào tổng giờ.
+// Danh sách duy nhất cho cả app (core, quotes). Dòng này làm ngày đó không là ngày có học (mục 6). Giờ của ca ghi trong ngày nghỉ vẫn cộng vào tổng giờ.
 export const REST_TOPICS = [BUSY_TOPIC, 'Nghỉ ngơi'];
 export const WEEK_STATUS = { CURRENT: 'Đang diễn ra', PROVISIONAL: 'Tạm chốt', FINAL: 'Chốt hẳn', FUTURE: 'Chưa tới' };
 export const WEEKDAY_NAMES = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy']; // chỉ số 0 = Chủ nhật

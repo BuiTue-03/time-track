@@ -96,14 +96,10 @@ code { font-size: 16px; background: var(--surface-2); padding: 1px 4px; border-r
 .btn3d:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .add-wrap { padding-bottom: 5px; }
 
-/* ---------- Thanh trên: nhân vật + chỗ trống L6 ---------- */
+/* ---------- Thanh trên: nhân vật ---------- */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
 .brand { display: flex; align-items: center; gap: 8px; font-family: var(--f-head); font-size: 20px; border: 0; background: none; padding: 0; min-height: 44px; cursor: pointer; color: var(--text); }
 .brand svg { width: 40px; height: 34px; display: block; }
-.stats { display: flex; gap: 8px; }
-.pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 14px;
-  border: 2px dashed var(--border); background: transparent; color: var(--text-2); font-weight: 700; cursor: pointer; }
-.pill svg { width: 22px; height: 22px; }
 
 /* ---------- Thanh tab dưới cùng (điện thoại); từ 900 px thành cột bên trái ---------- */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-top: 1px solid var(--border);
@@ -332,9 +328,6 @@ details.issues ul { margin: 6px 0 10px; padding-left: 20px; }
 .msg.warn { background: var(--prov-bg); box-shadow: inset 4px 0 0 var(--prov-line); }
 .msg.info { background: var(--surface-2); }
 
-/* Công tắc giả cho chỗ trống L6 (không bấm được) */
-.switch { width: 52px; height: 30px; border-radius: 99px; background: var(--surface-2); position: relative; flex: none; border: 2px dashed var(--border); }
-.switch i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--grey-cat); top: 2px; left: 2px; }
 
 /* ============================================================
    L5 (Oriana duyệt bản mẫu design/vong-l5.html, 26/11/2026)
@@ -404,65 +397,12 @@ details.issues ul { margin: 6px 0 10px; padding-left: 20px; }
 .sw[aria-checked="true"] i { transform: translateX(22px); background: #FFFFFF; }
 
 /* ============================================================
-   L6: chuỗi ngày học, ngày nghỉ, quy đổi (chuyển từ design/vong-l6.html đã duyệt 26/11/2026)
+   L6 (phần còn lại sau khi bỏ ngày nghỉ / chuỗi, 01/12/2026)
    ============================================================ */
-:root { --streak: #A86F12; --streak-on: #F2C14E; --slot-on: #8A90A0; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --streak: #E8B661; } }
-:root[data-theme="dark"] { --streak: #E8B661; }
-/* Nút tròn góc trên: đã có số -> viền liền, chữ đậm */
-.pill.live { border-style: solid; color: var(--text); background: var(--surface); }
-.pill b { font-family: var(--f-head); font-variant-numeric: tabular-nums; }
-.pill .ic-streak { color: var(--streak); display: inline-flex; }
-/* Thanh báo ngày bỏ lỡ: màu trung tính, không đỏ */
-.alert.soft { background: var(--surface-2); box-shadow: inset 4px 0 0 var(--border); }
 .alert .acts { display: flex; gap: 8px; flex-wrap: wrap; }
-/* Thẻ nhắc nghỉ + thẻ gợi ý quy đổi */
-.note-card { display: flex; gap: 14px; align-items: center; }
-.note-card .mo { width: 72px; flex: none; }
-.note-card .mo svg { width: 100%; height: auto; display: block; }
-.note-card p { margin: 0; }
-.note-card .big { font-family: var(--f-head); font-size: 19px; line-height: 1.45; }
-.conv .amt { font-family: var(--f-head); font-size: 26px; font-variant-numeric: tabular-nums; }
-.conv .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-/* Tấm chi tiết: chuỗi + ngày nghỉ */
-.kpi { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.kpi .n { font-family: var(--f-head); font-size: 40px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.kpi .u { font-size: 18px; }
-.sub-line { margin: 4px 0 0; color: var(--text-2); }
-.mrow { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); }
-.mrow .mk { font-family: var(--f-head); }
-.slots { display: flex; flex-wrap: wrap; gap: 6px; }
-.slot { width: 32px; height: 32px; border-radius: 9px; border: 2px solid var(--border); display: grid; place-items: center; background: var(--surface); }
-.slot.used { background: var(--surface-2); border-color: var(--slot-on); }
-.slot.used svg, .slot.over svg { width: 20px; height: 20px; color: var(--text); }
-.slot.over { border-style: dashed; border-color: var(--text-2); }
-.slot.conv { background: var(--surface); border-color: var(--text-2); }
-.slot.conv svg { width: 18px; height: 18px; color: var(--text-2); }
-.mtxt { grid-column: 2; margin: 4px 0 0; color: var(--text-2); }
-.legend6 { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; color: var(--text-2); align-items: center; }
-.legend6 .slot { width: 24px; height: 24px; display: inline-grid; vertical-align: middle; margin-right: 4px; }
-.legend6 .slot svg { width: 14px; height: 14px; }
-/* Mốc chuỗi: 5 huy hiệu ngọn lửa pixel (thiết kế gốc) */
-.smiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.smile { border: 0; background: none; padding: 6px 0 4px; border-radius: 14px; cursor: pointer; color: var(--text); display: grid; justify-items: center; gap: 2px; min-height: 44px; font: inherit; }
-.smile svg { width: 100%; max-width: 44px; height: auto; }
-.smile b { font-family: var(--f-head); font-size: 17px; line-height: 1.1; }
-.smile span { color: var(--text-2); line-height: 1.1; }
-.smile.lock b { color: var(--text-2); }
-.next6 { margin: 12px 0 0; display: grid; gap: 6px; }
-.next6 .bar { height: 14px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.next6 .bar i { display: block; height: 100%; background: var(--accent-edge); border-radius: 99px; }
-.next6 .row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-/* Heatmap: chú thích ngày nghỉ (trăng khuyết) và chờ đóng ca (3 chấm) */
+/* Heatmap: chú thích chờ đóng ca (3 chấm) */
 .heat-legend .lg6 { display: inline-flex; align-items: center; gap: 4px; margin-left: 12px; }
 .heat-legend .lg6 svg { width: 22px; height: 22px; }
-/* Tab Lịch: ngày chưa có ca (còn sửa được) */
-.miss6 { margin: 12px 0 0; }
-.miss6 h3 { margin: 0 0 4px; font-size: 18px; }
-.drow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border); }
-.drow .d { font-family: var(--f-head); }
-.drow .k { color: var(--text-2); margin: 2px 0 0; }
-.drow .btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .tool-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .tool-row .btn3d { flex: 1 1 180px; }
 /* Hộp xác nhận (đánh dấu nghỉ, quy đổi) */
